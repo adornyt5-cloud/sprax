@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparx Homework Automation Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .auth-section {
+            display: block;
+        }
+
+        .automation-section {
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .code-display {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .code-display .code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 5px;
+            margin: 10px 0;
+        }
+
+        .code-display .warning {
+            font-size: 12px;
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+
+        .platform-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .platform-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .platform-card h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .platform-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Sparx Automation</h1>
+            <p>Automate your homework across all Sparx platforms</p>
+        </div>
+
+        <div class="content">
+            <!-- Auth Section -->
+            <div id="authSection" class="auth-section">
+                <div id="authButtons">
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                    <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupForm" class="hidden">
+                    <h2>Create Account</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Enter your details to generate your unique access code</p>
+                    
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" placeholder="Choose a username">
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="generateCode()">Generate Access Code</button>
+                    <button class="btn btn-secondary" onclick="showAuthButtons()">Back</button>
+                </div>
+
+                <!-- Code Display -->
+                <div id="codeDisplay" class="hidden">
+                    <h2>Your Access Code</h2>
+                    <div class="code-display">
+                        <div class="code" id="generatedCode"></div>
+                        <p style="color: #666;">Save this code! You'll need it to login.</p>
+                        <p class="warning">⚠️ If you lose this code, your account will be permanently lost!</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="copyCode()">Copy Code</button>
+                    <button class="btn btn-secondary" onclick="showLogin()">Go to Login</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="hidden">
+                    <h2>Login</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Enter your access code to login</p>
+                    
+                    <div class="input-group">
+                        <label>Access Code</label>
+                        <input type="text" id="loginCode" placeholder="Enter your access code">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="login()">Login</button>
+                    <button class="btn btn-secondary" onclick="showAuthButtons()">Back</button>
+                </div>
+            </div>
+
+            <!-- Automation Section -->
+            <div id="automationSection" class="automation-section">
+                <div id="statusMessage"></div>
+
+                <!-- Platform Selection -->
+                <div id="platformSelection">
+                    <h2>Select Platform</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Choose which Sparx platform to automate</p>
+                    
+                    <div class="platform-card" onclick="selectPlatform('maths')" id="platform-maths">
+                        <h3>📐 Sparx Maths</h3>
+                        <p>Automate maths homework with personalized questions</p>
+                    </div>
+                    
+                    <div class="platform-card" onclick="selectPlatform('science')" id="platform-science">
+                        <h3>🔬 Sparx Science</h3>
+                        <p>Automate science homework with flashcards and practice</p>
+                    </div>
+                    
+                    <div class="platform-card" onclick="selectPlatform('reader')" id="platform-reader">
+                        <h3>📚 Sparx Reader</h3>
+                        <p>Automate reading homework with comprehension checks</p>
+                    </div>
+                </div>
+
+                <!-- Credentials Form -->
+                <div id="credentialsForm" class="hidden">
+                    <h2>Enter Credentials</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Enter your Sparx login details</p>
+                    
+                    <div class="input-group">
+                        <label>School Name</label>
+                        <input type="text" id="schoolName" placeholder="Enter your school name">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="sparxUsername" placeholder="Enter your Sparx username">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="sparxPassword" placeholder="Enter your Sparx password">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="submitCredentials()">Continue</button>
+                    <button class="btn btn-secondary" onclick="backToPlatforms()">Back</button>
+                </div>
+
+                <!-- Task Selection -->
+                <div id="taskSelection" class="hidden">
+                    <h2>Select Task</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Choose which homework task to automate</p>
+                    
+                    <div id="taskOptions"></div>
+                    
+                    <button class="btn btn-secondary" onclick="backToCredentials()">Back</button>
+                </div>
+
+                <!-- Automation Progress -->
+                <div id="automationProgress" class="hidden">
+                    <h2>Automation in Progress</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Working through your homework at human pace...</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    
+                    <div id="progressText" style="text-align: center; color: #666;"></div>
+                    
+                    <button class="btn btn-secondary" onclick="stopAutomation()" style="margin-top: 20px;">Stop Automation</button>
+                </div>
+
+                <!-- Completion -->
+                <div id="completionSection" class="hidden">
+                    <h2>✅ Automation Complete</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Your homework has been completed successfully!</p>
+                    
+                    <button class="btn btn-primary" onclick="resetAutomation()">Start New Task</button>
+                    <button class="btn btn-secondary" onclick="backToPlatforms()">Change Platform</button>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> This tool is for educational purposes only. Use responsibly and in accordance with your school's academic integrity policies.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User storage (localStorage)
+        const STORAGE_KEY = 'sparx_users';
+        
+        // Current user
+        let currentUser = null;
+        let selectedPlatform = null;
+        let automationInterval = null;
+        let currentSessionId = null;
+        const API_BASE = 'http://localhost:3000/api';
+
+        // Initialize
+        function init() {
+            const savedCode = localStorage.getItem('sparx_current_code');
+            if (savedCode) {
+                const users = getUsers();
+                const user = users.find(u => u.code === savedCode);
+                if (user) {
+                    currentUser = user;
+                    showAutomation();
+                }
+            }
+        }
+
+        // Get users from storage
+        function getUsers() {
+            const users = localStorage.getItem(STORAGE_KEY);
+            return users ? JSON.parse(users) : {};
+        }
+
+        // Save users to storage
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+        }
+
+        // Generate random code
+        function generateRandomCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        // Show auth buttons
+        function showAuthButtons() {
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('codeDisplay').classList.add('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+        }
+
+        // Show signup form
+        function showSignup() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        // Show login form
+        function showLogin() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        // Generate code for new user
+        function generateCode() {
+            const username = document.getElementById('signupUsername').value.trim();
+            
+            if (!username) {
+                showStatus('Please enter a username', 'error');
+                return;
+            }
+
+            const code = generateRandomCode();
+            const users = getUsers();
+            
+            // Store user
+            users[code] = {
+                username: username,
+                code: code,
+                createdAt: new Date().toISOString(),
+                credentials: {}
+            };
+            
+            saveUsers(users);
+            
+            // Display code
+            document.getElementById('generatedCode').textContent = code;
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('codeDisplay').classList.remove('hidden');
+            
+            showStatus('Account created successfully!', 'success');
+        }
+
+        // Copy code to clipboard
+        function copyCode() {
+            const code = document.getElementById('generatedCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showStatus('Code copied to clipboard!', 'success');
+            });
+        }
+
+        // Login with code
+        function login() {
+            const code = document.getElementById('loginCode').value.trim().toUpperCase();
+            
+            if (!code) {
+                showStatus('Please enter your access code', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            
+            if (users[code]) {
+                currentUser = users[code];
+                localStorage.setItem('sparx_current_code', code);
+                showStatus('Login successful!', 'success');
+                setTimeout(() => {
+                    showAutomation();
+                }, 1000);
+            } else {
+                showStatus('Invalid access code. If you lost your code, your account is permanently lost.', 'error');
+            }
+        }
+
+        // Logout
+        async function logout() {
+            currentUser = null;
+            localStorage.removeItem('sparx_current_code');
+            await stopAutomation();
+            
+            document.getElementById('automationSection').classList.add('hidden');
+            document.getElementById('authSection').classList.remove('hidden');
+            showAuthButtons();
+            resetForms();
+        }
+
+        // Show automation section
+        function showAutomation() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('automationSection').classList.remove('hidden');
+            showPlatformSelection();
+        }
+
+        // Show platform selection
+        function showPlatformSelection() {
+            hideAllSections();
+            document.getElementById('platformSelection').classList.remove('hidden');
+        }
+
+        // Select platform
+        function selectPlatform(platform) {
+            selectedPlatform = platform;
+            
+            // Update UI
+            document.querySelectorAll('.platform-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`platform-${platform}`).classList.add('selected');
+            
+            // Load saved credentials if available
+            if (currentUser.credentials[platform]) {
+                document.getElementById('schoolName').value = currentUser.credentials[platform].school || '';
+                document.getElementById('sparxUsername').value = currentUser.credentials[platform].username || '';
+                document.getElementById('sparxPassword').value = currentUser.credentials[platform].password || '';
+            }
+            
+            setTimeout(() => {
+                showCredentialsForm();
+            }, 300);
+        }
+
+        // Show credentials form
+        function showCredentialsForm() {
+            hideAllSections();
+            document.getElementById('credentialsForm').classList.remove('hidden');
+        }
+
+        // Back to platforms
+        function backToPlatforms() {
+            selectedPlatform = null;
+            document.querySelectorAll('.platform-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            showPlatformSelection();
+        }
+
+        // Back to credentials
+        function backToCredentials() {
+            hideAllSections();
+            document.getElementById('credentialsForm').classList.remove('hidden');
+        }
+
+        // Submit credentials and login to Sparx
+        async function submitCredentials() {
+            const school = document.getElementById('schoolName').value.trim();
+            const username = document.getElementById('sparxUsername').value.trim();
+            const password = document.getElementById('sparxPassword').value;
+            
+            if (!school || !username || !password) {
+                showStatus('Please fill in all fields', 'error');
+                return;
+            }
+
+            showStatus('Logging into Sparx...', 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        platform: selectedPlatform,
+                        school: school,
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentSessionId = data.sessionId;
+                    
+                    // Save credentials
+                    if (!currentUser.credentials) {
+                        currentUser.credentials = {};
+                    }
+                    currentUser.credentials[selectedPlatform] = {
+                        school: school,
+                        username: username,
+                        password: password
+                    };
+                    
+                    // Update storage
+                    const users = getUsers();
+                    users[currentUser.code] = currentUser;
+                    saveUsers(users);
+                    
+                    showStatus('Login successful!', 'success');
+                    setTimeout(() => {
+                        showTaskSelection();
+                    }, 1000);
+                } else {
+                    showStatus(`Login failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus('Error connecting to server. Make sure server.js is running.', 'error');
+                console.error('Login error:', error);
+            }
+        }
+
+        // Show task selection
+        function showTaskSelection() {
+            hideAllSections();
+            document.getElementById('taskSelection').classList.remove('hidden');
+            
+            const taskOptions = document.getElementById('taskOptions');
+            taskOptions.innerHTML = '';
+            
+            let tasks = [];
+            
+            if (selectedPlatform === 'maths') {
+                tasks = [
+                    { id: 'compulsory', name: 'Compulsory Homework', desc: 'Main weekly homework (100% required)' },
+                    { id: 'xpboost', name: 'XP Boost Homework', desc: 'Optional practice questions' },
+                    { id: 'target', name: 'Target Homework', desc: 'Challenging questions' },
+                    { id: 'all', name: 'All Tasks', desc: 'Complete all available homework' }
+                ];
+            } else if (selectedPlatform === 'science') {
+                tasks = [
+                    { id: 'weekly', name: 'Weekly Homework', desc: 'Main weekly science homework' },
+                    { id: 'flashcards', name: 'Flashcard Practice', desc: 'Practice with flashcards' },
+                    { id: 'independent', name: 'Independent Practice', desc: 'Self-paced practice' },
+                    { id: 'all', name: 'All Tasks', desc: 'Complete all available homework' }
+                ];
+            } else if (selectedPlatform === 'reader') {
+                tasks = [
+                    { id: 'current', name: 'Current Homework', desc: 'Complete current reading homework' },
+                    { id: 'catchup', name: 'Catch Up', desc: 'Complete previous homework' },
+                    { id: 'continue', name: 'Continue Reading', desc: 'Continue reading current book' },
+                    { id: 'all', name: 'All Tasks', desc: 'Complete all available homework' }
+                ];
+            }
+            
+            tasks.forEach(task => {
+                const card = document.createElement('div');
+                card.className = 'platform-card';
+                card.innerHTML = `
+                    <h3>${task.name}</h3>
+                    <p>${task.desc}</p>
+                `;
+                card.onclick = () => startAutomation(task.id);
+                taskOptions.appendChild(card);
+            });
+        }
+
+        // Start automation
+        async function startAutomation(taskType) {
+            hideAllSections();
+            document.getElementById('automationProgress').classList.remove('hidden');
+            
+            showStatus('Starting automation...', 'info');
+            
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            try {
+                const response = await fetch(`${API_BASE}/start-automation`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sessionId: currentSessionId,
+                        taskType: taskType
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showStatus('Automation started!', 'success');
+                    // Start polling for progress
+                    pollProgress();
+                } else {
+                    showStatus(`Failed to start automation: ${data.message}`, 'error');
+                    showTaskSelection();
+                }
+            } catch (error) {
+                showStatus('Error starting automation. Make sure server.js is running.', 'error');
+                console.error('Start automation error:', error);
+                showTaskSelection();
+            }
+        }
+
+        // Poll for progress updates
+        function pollProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            automationInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/progress/${currentSessionId}`);
+                    const data = await response.json();
+
+                    if (data.success) {
+                        progressBar.style.width = data.progress + '%';
+                        progressText.textContent = `Progress: ${Math.round(data.progress)}% - Question ${data.currentQuestion}`;
+
+                        if (data.completed) {
+                            clearInterval(automationInterval);
+                            showCompletion();
+                        } else if (data.error) {
+                            clearInterval(automationInterval);
+                            showStatus(`Automation error: ${data.error}`, 'error');
+                            showTaskSelection();
+                        } else if (!data.active) {
+                            clearInterval(automationInterval);
+                            showStatus('Automation stopped', 'info');
+                            showTaskSelection();
+                        }
+                    }
+                } catch (error) {
+                    console.error('Progress polling error:', error);
+                }
+            }, 2000);
+        }
+
+        // Stop automation
+        async function stopAutomation() {
+            if (automationInterval) {
+                clearInterval(automationInterval);
+                automationInterval = null;
+            }
+
+            if (currentSessionId) {
+                try {
+                    await fetch(`${API_BASE}/stop/${currentSessionId}`, {
+                        method: 'POST'
+                    });
+                    currentSessionId = null;
+                } catch (error) {
+                    console.error('Stop automation error:', error);
+                }
+            }
+
+            showStatus('Automation stopped', 'info');
+            showTaskSelection();
+        }
+
+        // Show completion
+        function showCompletion() {
+            hideAllSections();
+            document.getElementById('completionSection').classList.remove('hidden');
+            showStatus('Automation completed successfully!', 'success');
+        }
+
+        // Reset automation
+        function resetAutomation() {
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressText').textContent = '';
+            showPlatformSelection();
+        }
+
+        // Hide all sections
+        function hideAllSections() {
+            document.getElementById('platformSelection').classList.add('hidden');
+            document.getElementById('credentialsForm').classList.add('hidden');
+            document.getElementById('taskSelection').classList.add('hidden');
+            document.getElementById('automationProgress').classList.add('hidden');
+            document.getElementById('completionSection').classList.add('hidden');
+        }
+
+        // Reset forms
+        function resetForms() {
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('loginCode').value = '';
+            document.getElementById('schoolName').value = '';
+            document.getElementById('sparxUsername').value = '';
+            document.getElementById('sparxPassword').value = '';
+            document.getElementById('generatedCode').textContent = '';
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            
+            setTimeout(() => {
+                statusDiv.className = 'status';
+                statusDiv.textContent = '';
+            }, 5000);
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
